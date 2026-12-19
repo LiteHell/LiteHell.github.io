@@ -87,56 +87,6 @@ module.exports = [{
     }
 }, {
     ...commons,
-    optimization: {
-      splitChunks: {
-        chunks: 'all'
-      },
-      minimize: !dev,
-      minimizer: [
-        '...',
-        new CssMinimizerPlugin()
-      ]
-    },
-    entry: './src/portfolio/index.tsx',
-    output: {
-        path: path.resolve(__dirname, 'dist/portfolio'),
-        filename: '[name].js'
-    },
-    module: {
-        ...commons.module,
-        rules: [
-            ...commons.module.rules,
-            {
-                test: /\.css$/,
-                use: [dev ? 'style-loader' : MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader']
-            },
-            {
-                test: /\.s[ac]ss$/,
-                use: [dev ? 'style-loader' : MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader', 'sass-loader']
-            }
-        ]
-    },
-    plugins: [
-        ...commons.plugins,
-        new MiniCssExtractPlugin(),
-        new HtmlWebpackPlugin({
-        title: 'Yeonjin Shin',
-        filename: 'index.html',
-        template: './src/portfolio/index.html'
-    })],
-    devServer: {
-        static: {directory: path.join(__dirname, 'dist')},
-        open: true,
-        port: 'auto',
-        client: {
-            progress: true
-        }
-    },
-    watchOptions: {
-        ignored: /node_modules/
-    }
-}, {
-    ...commons,
     target: 'node',
     entry: './src/generate.tsx',
     module: {

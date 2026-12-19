@@ -34,12 +34,6 @@ export default function Index({ email }: { email: string }) {
             key: 'Blog',
             icon: <Link className="icon"></Link>,
           },
-          {
-            href: '/portfolio',
-            text: 'Portfolio',
-            key: 'Portfolio',
-            icon: <Link className="icon"></Link>,
-          },
         ]}
       ></Header>
       {/* <Content></Content>

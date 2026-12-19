@@ -4,7 +4,6 @@ import React, { ReactNode } from 'react';
 import server from 'react-dom/server';
 import tmp from 'tmp-promise';
 import Index from './index';
-import Portfolio from './portfolio/portfolio';
 
 const render = async (filename: string, node: ReactNode) => {
   const tmpFile = await tmp.file();
@@ -25,5 +24,4 @@ const render = async (filename: string, node: ReactNode) => {
 (async () => {
   const email = process.argv[2];
   await render('./dist/index.html', <Index email={email} />);
-  await render('./dist/portfolio/index.html', <Portfolio />);
 })();
